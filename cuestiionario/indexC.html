@@ -1,0 +1,310 @@
+
+ 
+
+
+
+
+
+
+DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Cuestionario: Arquitectura Sostenible</title>
+
+  <style>
+
+    body {font-family: Arial, sans-serif; margin:20px; background:#f4f9f4; color:#333;}
+
+    h1{text-align:center; color:#2c6e49;}
+
+    .question{margin-bottom:15px; padding:10px; background:#fff; border-radius:8px;}
+
+    .options label{display:block; margin-left:15px;}
+
+    button{margin-top:20px; padding:10px 15px; font-size:16px; background:#2c6e49; color:#fff; border:none; border-radius:6px; cursor:pointer;}
+
+    #result{margin-top:20px; font-weight:bold; font-size:18px; text-align:center;}
+
+    .correct{color:green; font-weight:bold;}
+
+    .incorrect{color:red; font-weight:bold;}
+
+  </style>
+
+</head>
+
+<body>
+
+<h1>Cuestionario: Mi vida</h1>
+
+
+
+</div>
+
+ 
+
+<h3>1. ¿Que canciones escucho mas ahora?</h3>
+
+ 
+
+<label><input type="checkbox" name="p1" value="Ella no es tuya"> Ella no es tuya</label><br>
+
+ 
+
+<label><input type="checkbox" name="p1" value="Inocente"> Inocente</label><br>
+
+ 
+
+<label><input type="checkbox" name="p1" value="Se te adora"> Se te adora</label><br>
+
+ 
+
+<label><input type="checkbox" name="p1" value="Hoy voy a hablarte"> Hoy voy a hablarte</label><br>
+
+ 
+
+ 
+
+ 
+
+<h3>2. ¿Quienes son mis cantantes favoritos?</h3>
+
+ 
+
+<label><input type="checkbox" name="p2" value="Quevedo"> Quevedo</label><br>
+
+ 
+
+<label><input type="checkbox" name="p2" value="Tangana"> Tangana</label><br>
+
+ 
+
+<label><input type="checkbox" name="p2" value="Mike Towers"> Mike Towers</label><br>
+
+ 
+
+<label><input type="checkbox" name="p2" value="Dj Iñigo"> Dj Iñigo</label><br>
+
+ 
+
+ 
+
+ 
+
+<h3>3. ¿QUé deportes me gustan?</h3>
+
+ 
+
+<label><input type="checkbox" name="p3" value="Futbol"> Futbol</label><br>
+
+
+
+<label><input type="checkbox" name="p3" value="Baloncesto"> Baloncesto</label><br>
+
+
+
+<label><input type="checkbox" name="p3" value="Padel"> Padel</label><br>
+
+ 
+
+<label><input type="checkbox" name="p3" value="Ping pong"> Ping pong</label><br>
+
+
+<h3>4. ¿Que portatiles tengo en casa?</h3>
+
+ 
+
+<label><input type="checkbox" name="p4" value="Philips"> Philips</label><br>
+
+ 
+
+<label><input type="checkbox" name="p4" value="Lg"> Lg</label><br>
+
+ 
+
+<label><input type="checkbox" name="p4" value="Lenovo"> Lenovo</label><br>
+
+ 
+
+<label><input type="checkbox" name="p4" value="Hp"> Hp</label><br>
+
+
+<h3>5. ¿A quien le han hecho una reducción horaria?</h3>
+
+
+<label><input type="checkbox" name="p5" value="Marcos"> Marcos</label><br>
+
+ 
+
+<label><input type="checkbox" name="p5" value="Ángel"> Ángel</label><br>
+
+ 
+
+<label><input type="checkbox" name="p5" value="Roberto"> Roberto</label><br>
+
+ 
+
+<label><input type="checkbox" name="p5" value="Boris"> Boris</label><br>
+
+
+
+<h3>6. ¿Quienes son una capa de ozono?</h3>
+
+
+<label><input type="checkbox" name="p6" value="Marcos"> Marcos</label><br>
+
+ 
+
+<label><input type="checkbox" name="p6" value="Ángel"> Ángel</label><br>
+
+ 
+
+<label><input type="checkbox" name="p6" value="Roberto"> Roberto</label><br>
+
+ 
+
+<label><input type="checkbox" name="p6" value="Boris"> Boris</label><br>
+
+
+
+ 
+
+ 
+
+<button type="button" onclick="corregirExamen()">Corregir examen</button>
+
+ 
+
+ 
+
+<p id="resultadoFinal" style="font-weight:bold; font-size:20px;"></p>
+
+ 
+
+ 
+
+ 
+
+<script>
+
+ 
+
+function corregirExamen() {
+
+ 
+
+    let puntaje = 0;
+
+ 
+
+ 
+
+ 
+
+    const respuestasCorrectas = {
+
+ 
+
+        p1: ["Ella no es tuya", "Inocente"],
+
+ 
+
+        p2: ["Quevedo", "Mike Towers", "Dj Iñigo"],
+
+ 
+
+        p3: ["Futbol", "Ping pong"],
+
+
+        p4: ["Lenovo", "Hp"],
+
+
+        p5: ["Roberto", "Marcos"],
+
+
+        p6: ["Boris", "Roberto"]
+
+ 
+
+    };
+
+ 
+
+ 
+
+ 
+
+    Object.keys(respuestasCorrectas).forEach(pregunta => {
+
+ 
+
+        const seleccionadas = [...document.querySelectorAll(`input[name="${pregunta}"]:checked`)]
+
+ 
+
+                              .map(e => e.value);
+
+ 
+
+ 
+
+ 
+
+        if (JSON.stringify(seleccionadas.sort()) === JSON.stringify(respuestasCorrectas[pregunta].sort())) {
+
+ 
+
+            puntaje++;
+
+ 
+
+        }
+
+ 
+
+    });
+
+ 
+
+ 
+
+ 
+
+    const totalPreguntas = Object.keys(respuestasCorrectas).length;
+
+ 
+
+ 
+
+ 
+
+    document.getElementById("resultadoFinal").textContent =
+
+ 
+
+        "Tu puntaje es: " + puntaje + " / " + totalPreguntas;
+
+ 
+
+}
+
+ 
+
+</script>
+
+ 
+
+-->
+
+
+
+</body>
+</html>
+
+
+
